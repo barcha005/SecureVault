@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Overview · SecureVault{% endblock %}
+{% block crumb %}Overview{% endblock %}
+{% block content %}
+<section class="page-heading heading-with-action dashboard-welcome">
+  <div><div class="eyebrow">PERSONAL WORKSPACE</div><h1><span id="dashboard-greeting">Welcome back</span></h1><p class="page-subtitle">Your files stay organized here, encrypted and ready when you need them.</p></div>
+  <a class="button button-primary" href="{{ url_for('pages.upload_page') }}"><span aria-hidden="true">＋</span> Upload files</a>
+</section>
+<section class="stats-grid" aria-label="Vault statistics">
+  <article class="stat-card"><div class="stat-label">Files in your vault <span class="stat-symbol" aria-hidden="true">▤</span></div><strong id="stat-documents">—</strong><small>Uploaded documents</small></article>
+  <article class="stat-card"><div class="stat-label">Original file sizes <span class="stat-symbol" aria-hidden="true">↗</span></div><strong id="stat-storage">—</strong><small>Total size of your original files</small></article>
+  <article class="stat-card"><div class="stat-label">File categories <span class="stat-symbol" aria-hidden="true">◫</span></div><strong id="stat-categories">—</strong><small>Categories with stored files</small></article>
+  <article class="stat-card stat-secure"><div class="stat-label">Vault protection <span class="stat-symbol" aria-hidden="true">✓</span></div><strong>AES-256-GCM</strong><small>Authenticated file encryption</small></article>
+</section>
+<section class="dashboard-grid">
+  <article class="panel recent-panel"><div class="panel-heading"><div><span class="eyebrow">LATEST UPLOADS</span><h2>Recent files</h2></div><a class="inline-link" href="{{ url_for('pages.documents_page') }}">View all files <span aria-hidden="true">→</span></a></div><div id="dashboard-recent" class="data-list" aria-live="polite"><div class="loading-state"><span class="spinner"></span> Loading your files…</div></div></article>
+  <article class="panel category-panel"><div class="panel-heading"><div><span class="eyebrow">YOUR LIBRARY</span><h2>Files by category</h2></div></div><div id="dashboard-categories" class="category-list"><div class="loading-state"><span class="spinner"></span> Loading…</div></div><div class="encryption-note"><span class="note-lock" aria-hidden="true">✓</span><p><b>Encryption is active</b><br><span>Each file has its own AES-256-GCM key, protected with RSA-OAEP.</span></p></div></article>
+</section>
+<section class="activity-note"><span class="activity-mark" aria-hidden="true">i</span><p><b>Activity shown here is based on your actual file uploads.</b><span>SecureVault does not display simulated security events or account activity.</span></p></section>
+{% endblock %}

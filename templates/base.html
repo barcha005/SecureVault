@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="theme-color" content="#0B1120">
+  <title>{% block title %}SecureVault{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body data-page="{{ page_key|default('') }}" class="{% if session.get('user_id') %}signed-in{% else %}signed-out{% endif %}">
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+  {% if session.get('user_id') %}
+  <div class="app-frame">
+    <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+      <a class="brand" href="{{ url_for('pages.dashboard') }}" aria-label="SecureVault overview">
+        <span class="brand-mark" aria-hidden="true">S<span>V</span></span><span class="brand-name">secure<span>vault</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link {% if page_key == 'dashboard' %}active{% endif %}" href="{{ url_for('pages.dashboard') }}"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>Overview</a>
+        <a class="nav-link {% if page_key == 'documents' %}active{% endif %}" href="{{ url_for('pages.documents_page') }}"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.75h8l4 4v12.5H6z"/><path d="M14 3.75v4h4M9 12h6M9 16h6"/></svg>My files</a>
+        <a class="nav-link {% if page_key == 'upload' %}active{% endif %}" href="{{ url_for('pages.upload_page') }}"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v4.5h16V15"/></svg>Upload files</a>
+      </nav>
+      <div class="workspace-label nav-section-label">ACCOUNT</div>
+      <nav class="side-nav" aria-label="Account navigation">
+        <a class="nav-link {% if page_key == 'security' %}active{% endif %}" href="{{ url_for('pages.security_page') }}"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6z"/><path d="m9 12 2 2 4-4"/></svg>Security</a>
+        <a class="nav-link {% if page_key == 'profile' %}active{% endif %}" href="{{ url_for('pages.profile_page') }}"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.4 3.2-5.5 7-5.5s6.4 2.1 7 5.5"/></svg>Profile</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-status"><span class="status-dot"></span><span><b>Encrypted storage</b><small>AES-256-GCM protection</small></span></div>
+        <div class="sidebar-user"><span class="avatar" id="sidebar-avatar">S</span><span class="sidebar-user-copy"><b id="sidebar-username">SecureVault user</b><small>Personal workspace</small></span></div>
+        <form class="sidebar-logout" method="post" action="{{ url_for('auth.logout') }}" data-logout-form>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="nav-link" type="submit"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/></svg>Log out</button>
+        </form>
+      </div>
+    </aside>
+    <div class="main-column">
+      <header class="topbar">
+        <button class="mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false" data-menu-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div class="breadcrumbs"><span>Workspace</span><span class="breadcrumb-separator">/</span><b>{% block crumb %}Overview{% endblock %}</b></div>
+        <div class="topbar-actions"><span class="topbar-lock"><span class="secure-indicator"></span>Private workspace</span><a class="topbar-avatar" href="{{ url_for('pages.profile_page') }}" aria-label="Open profile">S</a></div>
+      </header>
+  {% else %}
+  <header class="marketing-nav">
+    <a class="brand" href="{{ url_for('pages.landing') }}" aria-label="SecureVault home"><span class="brand-mark" aria-hidden="true">S<span>V</span></span><span class="brand-name">secure<span>vault</span></span></a>
+    <nav aria-label="Main navigation"><a href="{{ url_for('pages.landing') }}#security">Security</a><a href="{{ url_for('pages.landing') }}#how-it-works">How it works</a><a href="{{ url_for('pages.landing') }}#technology">Technology</a></nav>
+    <div class="marketing-actions"><a class="text-link" href="{{ url_for('auth.login') }}">Sign in</a><a class="button button-primary button-small" href="{{ url_for('auth.register') }}">Get started</a></div>
+  </header>
+  {% endif %}
+  <main class="{% if session.get('user_id') %}page-content{% else %}marketing-main{% endif %}">{% block content %}{% endblock %}</main>
+  {% if session.get('user_id') %}
+      <footer class="app-footer"><span>SecureVault</span><span>Encrypted before storage · Verified on retrieval</span></footer>
+    </div>
+  </div>
+  <div class="mobile-scrim" data-menu-close></div>
+  {% else %}
+  <footer class="marketing-footer"><a class="brand" href="{{ url_for('pages.landing') }}"><span class="brand-mark" aria-hidden="true">S<span>V</span></span><span class="brand-name">secure<span>vault</span></span></a><span>Encrypted storage for the things that matter.</span><span>© SecureVault</span></footer>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}My files · SecureVault{% endblock %}
+{% block crumb %}My files{% endblock %}
+{% block content %}
+<section class="page-heading heading-with-action"><div><div class="eyebrow">YOUR PRIVATE LIBRARY</div><h1>My files</h1><p class="page-subtitle">Find, review, and download files in your encrypted vault.</p></div><a class="button button-primary" href="{{ url_for('pages.upload_page') }}"><span aria-hidden="true">＋</span> Upload files</a></section>
+<section class="panel documents-panel">
+  <div class="document-toolbar"><label class="search-box"><span aria-hidden="true">⌕</span><input type="search" id="document-search" placeholder="Search by filename or type" aria-label="Search files"></label><label class="select-wrap"><span class="visually-hidden">Filter category</span><select id="category-filter"><option value="">All categories</option><option value="documents">Documents</option><option value="images">Images</option><option value="videos">Videos</option><option value="spreadsheets">Spreadsheets</option><option value="archives">Archives</option></select></label><label class="select-wrap sort-select"><span class="visually-hidden">Sort files</span><select id="document-sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="name">Name A–Z</option><option value="size">Largest first</option></select></label></div>
+  <div class="table-scroll"><table class="documents-table"><thead><tr><th>FILE</th><th>CATEGORY</th><th>SIZE</th><th>DATE ADDED</th><th>ENCRYPTION</th><th><span class="visually-hidden">Actions</span></th></tr></thead><tbody id="documents-body"><tr><td colspan="6"><div class="loading-state"><span class="spinner"></span> Loading your files…</div></td></tr></tbody></table></div>
+  <div class="empty-state" id="documents-empty" hidden><span class="empty-icon" aria-hidden="true">▤</span><h3>No files match this view</h3><p>Try a different search or upload a file to your vault.</p><a class="button button-secondary" href="{{ url_for('pages.upload_page') }}">Upload a file <span aria-hidden="true">→</span></a></div>
+  <div class="table-footer"><span id="document-count">Loading…</span><span class="table-secure"><i></i> Encrypted storage</span></div>
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Create account · SecureVault{% endblock %}
+{% block content %}
+<section class="auth-layout register-layout">
+  <div class="auth-aside"><div class="eyebrow"><span class="status-dot"></span> A PRIVATE WORKSPACE FOR YOUR FILES</div><h1>Start with a<br>stronger vault.</h1><p>Create your account to upload and retrieve files protected with hybrid AES-RSA encryption.</p><div class="auth-aside-note"><span aria-hidden="true">R</span><span><b>RSA-3072 keypair provisioning</b><small>Generated securely during registration</small></span></div></div>
+  <div class="auth-card"><div class="auth-card-heading"><span class="eyebrow">GET STARTED</span><h2>Create your account</h2><p>Set up your SecureVault login.</p></div>
+    <div class="form-alert" id="auth-alert" role="alert" hidden></div>
+    {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="form-alert {% if category == 'success' %}alert-success{% endif %}" role="alert">{{ message }}</div>{% endfor %}{% endwith %}
+    <form class="form-stack form-two-col" method="post" action="{{ url_for('auth.register') }}" data-auth-form="register">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="field-wide"><label for="full_name">Full name</label><input id="full_name" name="full_name" autocomplete="name" maxlength="160" placeholder="Your name" required></div>
+      <div><label for="username">Username</label><input id="username" name="username" autocomplete="username" minlength="3" maxlength="64" pattern="[A-Za-z0-9_]+" placeholder="choose_username" required></div>
+      <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></div>
+      <div><label for="password">Password</label><div class="password-field"><input id="password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" placeholder="12+ characters" required><button class="password-toggle" type="button" data-password-toggle="password" aria-label="Show password" aria-pressed="false">Show</button></div></div>
+      <div><label for="confirm_password">Confirm password</label><div class="password-field"><input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" minlength="12" maxlength="128" placeholder="Enter it again" required><button class="password-toggle" type="button" data-password-toggle="confirm_password" aria-label="Show confirmation password" aria-pressed="false">Show</button></div></div>
+      <p class="password-hint field-wide">Use 12–128 characters with upper and lowercase letters, a number, and a symbol.</p>
+      <button class="button button-primary button-full field-wide" type="submit"><span>Create account</span><span aria-hidden="true">→</span></button>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+    <div class="auth-footnote"><span aria-hidden="true">✓</span> Private key material is encrypted before storage.</div>
+  </div>
+</section>
+{% endblock %}

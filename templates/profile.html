@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Profile · SecureVault{% endblock %}
+{% block crumb %}Profile{% endblock %}
+{% block content %}
+<section class="page-heading"><div class="eyebrow">YOUR ACCOUNT</div><h1>Profile</h1><p class="page-subtitle">Account details and sign-in security for your private workspace.</p></section>
+<section class="profile-layout">
+  <article class="panel profile-card"><div class="profile-identity"><span class="profile-avatar" id="profile-avatar">S</span><div><span class="eyebrow">SECUREVAULT ACCOUNT</span><h2 id="profile-name">Loading profile…</h2><p id="profile-username">—</p></div></div><div class="detail-rule"></div><dl class="profile-details"><div><dt>Email address</dt><dd id="profile-email">—</dd></div><div><dt>Username</dt><dd id="profile-handle">—</dd></div><div><dt>Account created</dt><dd id="profile-created">—</dd></div></dl></article>
+  <div class="profile-security-column">
+    <article class="panel password-security"><span class="eyebrow">PASSWORD SECURITY</span><h3>Protected with Argon2id</h3><p>Your password is stored as a one-way hash. Password changes are not available in this interface.</p></article>
+    <article class="panel account-actions"><span class="eyebrow">SESSION</span><h3>Sign out of this device</h3><p>Signing out clears this browser session. Your encrypted files remain in your vault.</p><form method="post" action="{{ url_for('auth.logout') }}" data-logout-form><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button button-danger" type="submit">Sign out <span aria-hidden="true">→</span></button></form></article>
+  </div>
+</section>
+{% endblock %}

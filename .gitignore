@@ -1,0 +1,34 @@
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Flask
+instance/
+
+# Migration cache
+migrations/versions/__pycache__/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Sensitive keys
+*.pem
+*.key
+private_keys/

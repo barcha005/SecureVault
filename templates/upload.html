@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Upload files · SecureVault{% endblock %}
+{% block crumb %}Upload files{% endblock %}
+{% block content %}
+<section class="page-heading"><div class="eyebrow">ADD TO YOUR VAULT</div><h1>Upload files</h1><p class="page-subtitle">Choose files from your device. They are validated and encrypted before storage.</p></section>
+<section class="upload-layout" id="upload-app" data-max-file-size="{{ max_file_size }}" data-chunk-size="{{ chunk_size }}">
+  <div class="upload-main">
+    <form id="upload-form" class="upload-form" enctype="multipart/form-data">
+      <input id="file-input" class="visually-hidden" type="file" name="file" multiple accept=".pdf,.doc,.docx,.txt,.rtf,.jpg,.jpeg,.png,.webp,.gif,.bmp,.tiff,.mp4,.mov,.avi,.mkv,.webm,.xls,.xlsx,.csv,.ods,.zip,.7z">
+      <div class="drop-zone" id="drop-zone" role="group" tabindex="0" aria-label="Choose files or drop files here">
+        <div class="drop-icon" aria-hidden="true">↑</div><h2>Drop files to upload</h2><p>or <button type="button" class="text-button" id="browse-files">browse your device</button></p><small>Up to <b id="max-size-label">—</b> per file · Multiple files supported</small>
+      </div>
+      <div class="selected-files" id="selected-files" hidden></div>
+      <div class="upload-controls"><span class="upload-encryption-note"><span class="status-dot"></span> AES-256-GCM encryption · RSA key protection</span><button class="button button-primary" id="start-upload" type="submit" disabled>Encrypt and upload <span aria-hidden="true">→</span></button></div>
+    </form>
+    <section class="upload-progress panel" id="upload-progress" hidden aria-live="polite"><div class="progress-heading"><div><span class="eyebrow">SECURE TRANSFER</span><h3 id="progress-title">Preparing upload…</h3></div><span id="progress-percent">0%</span></div><div class="progress-track"><span id="progress-bar"></span></div><div class="progress-meta"><span id="progress-file">Waiting for files</span><span id="progress-count"></span></div><div id="upload-results" class="upload-results"></div></section>
+  </div>
+  <aside class="upload-sidebar">
+    <article class="panel upload-info"><span class="eyebrow">SUPPORTED FORMATS</span><h3>Accepted file types</h3>
+      <div class="format-row"><span class="format-icon doc-icon">DOC</span><div><b>Documents</b><small>PDF, DOC, DOCX, TXT, RTF</small></div></div>
+      <div class="format-row"><span class="format-icon image-icon">IMG</span><div><b>Images</b><small>JPG, PNG, WEBP, GIF, BMP, TIFF</small></div></div>
+      <div class="format-row"><span class="format-icon video-icon">VID</span><div><b>Video</b><small>MP4, MOV, AVI, MKV, WEBM</small></div></div>
+      <div class="format-row"><span class="format-icon sheet-icon">XLS</span><div><b>Spreadsheets</b><small>XLS, XLSX, CSV, ODS</small></div></div>
+      <div class="format-row"><span class="format-icon archive-icon">ZIP</span><div><b>Archives</b><small>ZIP, 7Z</small></div></div>
+    </article>
+    <article class="security-callout"><span class="callout-icon" aria-hidden="true">✓</span><div><b>Original file bytes preserved</b><p>SecureVault encrypts the file as selected. It is not resized or transcoded.</p><a href="{{ url_for('pages.security_page') }}">Review encryption details <span aria-hidden="true">→</span></a></div></article>
+  </aside>
+</section>
+{% endblock %}

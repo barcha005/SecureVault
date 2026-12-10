@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}File details · SecureVault{% endblock %}
+{% block crumb %}<a href="{{ url_for('pages.documents_page') }}">My files</a> <i>/</i> Details{% endblock %}
+{% block content %}
+<section class="page-heading"><a class="back-link" href="{{ url_for('pages.documents_page') }}">← Back to my files</a><div class="eyebrow">FILE RECORD</div><h1>File details</h1><p class="page-subtitle">Metadata and integrity-checked download for this vault item.</p></section>
+<section class="detail-layout" id="document-detail" data-document-id="{{ document_id }}">
+  <article class="panel detail-main"><div class="detail-file-head"><span class="file-icon-large" id="detail-file-icon">FILE</span><div><span class="eyebrow">ENCRYPTED FILE</span><h2 id="detail-name">Loading file…</h2><span id="detail-status" class="status-pill"><i></i> Encrypted</span></div></div><div class="detail-rule"></div><dl class="detail-grid"><div><dt>Original size</dt><dd id="detail-size">—</dd></div><div><dt>Format</dt><dd id="detail-format">—</dd></div><div><dt>Category</dt><dd id="detail-category">—</dd></div><div><dt>Uploaded</dt><dd id="detail-date">—</dd></div><div><dt>Encryption</dt><dd id="detail-encryption">AES-256-GCM</dd></div><div><dt>Encrypted chunks</dt><dd id="detail-chunks">—</dd></div></dl><div class="detail-actions"><button class="button button-primary" type="button" data-download-document="{{ document_id }}">Download original <span aria-hidden="true">↓</span></button><a class="button button-secondary" href="{{ url_for('pages.documents_page') }}">Back to my files</a></div></article>
+  <aside class="security-callout detail-callout"><span class="callout-icon" aria-hidden="true">✓</span><div><b>Verified before download</b><p>Chunk order, authentication tags, manifest, file size, and digest are checked before the original is returned.</p><a href="{{ url_for('pages.security_page') }}">Review security details <span aria-hidden="true">→</span></a></div></aside>
+</section>
+{% endblock %}
